@@ -13,9 +13,10 @@ jobs:
         run: echo ::set-output name=NODE_VERSION::$(cat .nvmrc)
 
       - name: Setup node
-        uses: actions/setup-node@v1
+        uses: Brightspace/setup-node@main
         with:
           node-version: ${{ steps.node_version.outputs.NODE_VERSION }}
+          d2l-registry-token: ${{ secrets.D2L_PACKAGE_REGISTRY_AUTH_TOKEN }}
 
       - name: Install file-drop node modules
         working-directory: file-drop
@@ -41,9 +42,10 @@ jobs:
         run: echo ::set-output name=NODE_VERSION::$(cat .nvmrc)
 
       - name: Setup node
-        uses: actions/setup-node@v1
+        uses: Brightspace/setup-node@main
         with:
           node-version: ${{ steps.node_version.outputs.NODE_VERSION }}
+          d2l-registry-token: ${{ secrets.D2L_PACKAGE_REGISTRY_AUTH_TOKEN }}
 
       - name: Install demo node modules
         working-directory: demo
@@ -69,9 +71,10 @@ jobs:
         run: echo ::set-output name=NODE_VERSION::$(cat .nvmrc)
 
       - name: Setup node
-        uses: actions/setup-node@v1
+        uses: Brightspace/setup-node@main
         with:
           node-version: ${{ steps.node_version.outputs.NODE_VERSION }}
+          d2l-registry-token: ${{ secrets.D2L_PACKAGE_REGISTRY_AUTH_TOKEN }}
 
       - name: Build file-drop
         working-directory: file-drop
@@ -97,9 +100,10 @@ jobs:
         run: echo ::set-output name=NODE_VERSION::$(cat .nvmrc)
 
       - name: Setup node
-        uses: actions/setup-node@v1
+        uses: Brightspace/setup-node@main
         with:
           node-version: ${{ steps.node_version.outputs.NODE_VERSION }}
+          d2l-registry-token: ${{ secrets.D2L_PACKAGE_REGISTRY_AUTH_TOKEN }}
 
       - name: Build file-drop
         working-directory: file-drop
